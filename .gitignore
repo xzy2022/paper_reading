@@ -10,6 +10,7 @@ htmlcov/
 build/
 dist/
 .venv/
+.tmp_pip/
 .tmp_test_artifacts/
 pytest-cache-files-*
 input/**/*.pdf

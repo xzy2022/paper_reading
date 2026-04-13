@@ -1,0 +1,28 @@
+{
+  "sample_id": "sample_002",
+  "input": {
+    "paper_id": "paper_002",
+    "context": "Title: Learning to Map with Sparse Supervision\nAuthors: Chen Wei, Dana Xu\nAffiliations: Shanghai AI Lab; Fudan University\nCorresponding author: Dana Xu (Fudan University).",
+    "source_pages": [0, 1]
+  },
+  "expected": {
+    "paper_title": "Learning to Map with Sparse Supervision",
+    "primary_institution": "Fudan University",
+    "corresponding_author": "Dana Xu",
+    "confidence": "medium"
+  },
+  "fixture_outputs": {
+    "v1": {
+      "paper_title": "Learning to Map with Sparse Supervision",
+      "primary_institution": "Shanghai AI Lab",
+      "corresponding_author": "Dana Xu",
+      "confidence": "medium"
+    },
+    "v2": {
+      "paper_title": "Learning to Map with Sparse Supervision",
+      "primary_institution": "Fudan University",
+      "corresponding_author": "Dana Xu",
+      "confidence": "medium"
+    }
+  }
+}

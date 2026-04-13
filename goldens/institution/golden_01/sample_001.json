@@ -1,0 +1,28 @@
+{
+  "sample_id": "sample_001",
+  "input": {
+    "paper_id": "paper_001",
+    "context": "Title: Visual Navigation with Policy Distillation\nAuthors: Alice Zhang, Bob Li\nAffiliation: Robotics and Embodied AI Lab, Tsinghua University\nThe corresponding author is Alice Zhang from Tsinghua University.",
+    "source_pages": [0]
+  },
+  "expected": {
+    "paper_title": "Visual Navigation with Policy Distillation",
+    "primary_institution": "Tsinghua University",
+    "corresponding_author": "Alice Zhang",
+    "confidence": "high"
+  },
+  "fixture_outputs": {
+    "v1": {
+      "paper_title": "Visual Navigation with Policy Distillation",
+      "primary_institution": "Tsinghua University",
+      "corresponding_author": "Alice Zhang",
+      "confidence": "high"
+    },
+    "v2": {
+      "paper_title": "Visual Navigation with Policy Distillation",
+      "primary_institution": "Robotics and Embodied AI Lab",
+      "corresponding_author": "Alice Zhang",
+      "confidence": "medium"
+    }
+  }
+}

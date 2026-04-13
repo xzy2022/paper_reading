@@ -1,0 +1,16 @@
+{
+  "sample_id": "sample_missing_v2",
+  "input": {
+    "paper_id": "paper_missing_v2",
+    "context": "context",
+    "source_pages": [0]
+  },
+  "expected": {
+    "paper_title": "x"
+  },
+  "fixture_outputs": {
+    "v1": {
+      "paper_title": "x"
+    }
+  }
+}

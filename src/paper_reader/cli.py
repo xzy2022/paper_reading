@@ -23,6 +23,11 @@ from paper_reader.pdf_extract import (
     extract_first_page_with_fallback,
     extract_pages,
 )
+from paper_reader.prompt_eval import PromptEvalError, UnsupportedRunnerError, evaluate_prompt_versions
+from paper_reader.prompt_registry import (
+    PromptRegistryError,
+)
+from paper_reader.golden_sets import GoldenSetError
 
 app = typer.Typer(
     no_args_is_help=True,
@@ -32,6 +37,10 @@ app = typer.Typer(
 
 class FallbackStrategy(str, Enum):
     FIRST_TWO = "first-two"
+
+
+class EvalRunner(str, Enum):
+    FIXTURE = "fixture"
 
 
 @app.callback()
@@ -109,6 +118,47 @@ def extract_pages_command(
     except (InputSetNotFoundError, NoPdfFilesError, PaperNotFoundError, PageNotFoundError, PdfExtractionError) as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=1) from exc
+
+
+@app.command("eval-prompts")
+def eval_prompts_command(
+    task: Annotated[str, typer.Option("--task", help="Task name, e.g. institution.")],
+    golden_set: Annotated[str, typer.Option("--golden-set", help="Golden set name for the task.")],
+    prompt_versions: Annotated[
+        Optional[list[str]],
+        typer.Option("--prompt-version", help="Prompt version to evaluate. Repeat for comparisons."),
+    ] = None,
+    runner: Annotated[EvalRunner, typer.Option("--runner", help="Evaluation runner backend.")] = EvalRunner.FIXTURE,
+) -> None:
+    """Evaluate one or more prompt versions against a golden sample set."""
+    if not prompt_versions:
+        typer.echo("At least one --prompt-version must be provided.", err=True)
+        raise typer.Exit(code=1)
+
+    try:
+        report = evaluate_prompt_versions(
+            task=task,
+            golden_set=golden_set,
+            versions=prompt_versions,
+            runner=runner.value,
+        )
+    except (PromptRegistryError, GoldenSetError, PromptEvalError, UnsupportedRunnerError) as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
+
+    typer.echo(f"Task: {report.task}")
+    typer.echo(f"Golden set: {report.golden_set}")
+    typer.echo(f"Runner: {report.runner}")
+    typer.echo(f"Output directory: {report.output_dir}")
+    typer.echo(f"Results JSON: {report.results_json_path}")
+    typer.echo(f"Summary CSV: {report.summary_csv_path}")
+    typer.echo("Version summary:")
+    for item in report.summary:
+        typer.echo(
+            f"- {item.version}: samples={item.sample_count}, "
+            f"exact_match={item.exact_match_count}, "
+            f"avg_field_accuracy={item.avg_field_accuracy:.3f}"
+        )
 
 
 def main() -> None:

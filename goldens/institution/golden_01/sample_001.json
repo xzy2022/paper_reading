@@ -3,26 +3,44 @@
   "input": {
     "paper_id": "paper_001",
     "context": "Title: Visual Navigation with Policy Distillation\nAuthors: Alice Zhang, Bob Li\nAffiliation: Robotics and Embodied AI Lab, Tsinghua University\nThe corresponding author is Alice Zhang from Tsinghua University.",
-    "source_pages": [0]
+    "source_pages": [1]
   },
   "expected": {
     "paper_title": "Visual Navigation with Policy Distillation",
-    "primary_institution": "Tsinghua University",
+    "author_names": ["Alice Zhang", "Bob Li"],
+    "institution_candidates": ["Robotics and Embodied AI Lab", "Tsinghua University"],
+    "primary_institution_raw": "Tsinghua University",
+    "primary_institution_reason": "The corresponding author is explicitly described as being from Tsinghua University.",
     "corresponding_author": "Alice Zhang",
-    "confidence": "high"
+    "confidence": "high",
+    "evidence_pages": [1],
+    "evidence_quotes": ["The corresponding author is Alice Zhang from Tsinghua University."],
+    "notes": ""
   },
   "fixture_outputs": {
     "v1": {
       "paper_title": "Visual Navigation with Policy Distillation",
-      "primary_institution": "Tsinghua University",
+      "author_names": ["Alice Zhang", "Bob Li"],
+      "institution_candidates": ["Robotics and Embodied AI Lab", "Tsinghua University"],
+      "primary_institution_raw": "Tsinghua University",
+      "primary_institution_reason": "The corresponding author is explicitly described as being from Tsinghua University.",
       "corresponding_author": "Alice Zhang",
-      "confidence": "high"
+      "confidence": "high",
+      "evidence_pages": [1],
+      "evidence_quotes": ["The corresponding author is Alice Zhang from Tsinghua University."],
+      "notes": ""
     },
     "v2": {
       "paper_title": "Visual Navigation with Policy Distillation",
-      "primary_institution": "Robotics and Embodied AI Lab",
+      "author_names": ["Alice Zhang", "Bob Li"],
+      "institution_candidates": ["Robotics and Embodied AI Lab", "Tsinghua University"],
+      "primary_institution_raw": "Robotics and Embodied AI Lab",
+      "primary_institution_reason": "The affiliation line names the lab before the university.",
       "corresponding_author": "Alice Zhang",
-      "confidence": "medium"
+      "confidence": "medium",
+      "evidence_pages": [1],
+      "evidence_quotes": ["Affiliation: Robotics and Embodied AI Lab, Tsinghua University"],
+      "notes": "Primary institution may be over-specific."
     }
   }
 }

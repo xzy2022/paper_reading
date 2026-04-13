@@ -10,12 +10,15 @@ import typer
 
 from paper_reader.config import get_dotenv_path, get_settings, mask_secret
 from paper_reader.input_sets import (
+    InputSetError,
     InputSetNotFoundError,
     NoPdfFilesError,
     PaperNotFoundError,
     resolve_paper,
     scan_input_set,
 )
+from paper_reader.golden_sets import GoldenSetError
+from paper_reader.llm.deepseek_client import DeepSeekClientError
 from paper_reader.pdf_extract import (
     ExtractionMode,
     PageNotFoundError,
@@ -24,10 +27,9 @@ from paper_reader.pdf_extract import (
     extract_pages,
 )
 from paper_reader.prompt_eval import PromptEvalError, UnsupportedRunnerError, evaluate_prompt_versions
-from paper_reader.prompt_registry import (
-    PromptRegistryError,
-)
-from paper_reader.golden_sets import GoldenSetError
+from paper_reader.prompt_registry import PromptRegistryError
+from paper_reader.tasks.institution_task import InstitutionTaskError
+from paper_reader.tasks.task_runner import TaskRunnerError, UnsupportedTaskError, run_task
 
 app = typer.Typer(
     no_args_is_help=True,
@@ -159,6 +161,50 @@ def eval_prompts_command(
             f"exact_match={item.exact_match_count}, "
             f"avg_field_accuracy={item.avg_field_accuracy:.3f}"
         )
+
+
+@app.command("run-task")
+def run_task_command(
+    task: Annotated[str, typer.Argument(help="Task name to run.")],
+    input_set: Annotated[str, typer.Option("--input-set", help="Input set name under input/.")],
+    prompt_version: Annotated[
+        Optional[str],
+        typer.Option("--prompt-version", help="Override the task default prompt version."),
+    ] = None,
+) -> None:
+    """Run a task pipeline against an input set."""
+    try:
+        report = run_task(
+            task,
+            input_set=input_set,
+            prompt_version=prompt_version,
+        )
+    except (
+        InputSetError,
+        TaskRunnerError,
+        UnsupportedTaskError,
+        InstitutionTaskError,
+        DeepSeekClientError,
+        PromptRegistryError,
+    ) as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
+
+    typer.echo(f"Task: {report.task}")
+    typer.echo(f"Input set: {report.input_set}")
+    typer.echo(f"Prompt version: {report.prompt_version}")
+    typer.echo(f"Output directory: {report.output_dir}")
+    typer.echo(f"Workbook: {report.xlsx_path}")
+    typer.echo(f"JSON directory: {report.json_dir}")
+    typer.echo(f"Review queue: {report.review_queue_path}")
+    typer.echo(f"Run state: {report.run_state_path}")
+    typer.echo(
+        "Summary: "
+        f"processed={report.processed_count}, "
+        f"ok={report.ok_count}, "
+        f"needs_review={report.needs_review_count}, "
+        f"error={report.error_count}"
+    )
 
 
 def main() -> None:

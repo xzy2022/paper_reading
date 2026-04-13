@@ -1,4 +1,2 @@
-# v2
-
-- 相比 v1，强调“主要研究机构”的优先级
-- 强化“只依据证据，不做臆测”的约束
+Version `v2` adds stronger guidance for choosing a single primary institution
+only when author-affiliation evidence is clearer than competing candidates.

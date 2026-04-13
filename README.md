@@ -74,3 +74,11 @@ input/
 - `paper-reader extract-pages --input-set papers_1 --paper 001_example.pdf --fallback first-two --mode blocks`
 
 页级抽取的 JSON 缓存会写入 `cache/text/`。
+
+## 机构抽取功能
+
+```bash
+# 如果不指定提示词版本，会按照 configs\tasks\institution.yaml 中的默认版本
+paper-reader run-task institution --input-set 00_vln_test --prompt-version v2
+
+```

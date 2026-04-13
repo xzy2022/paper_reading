@@ -1,7 +1,24 @@
-样本编号：{{ sample_id }}
-论文编号：{{ input.paper_id }}
-来源页码：{{ input.source_pages }}
+Sample id: {{ sample_id }}
+Paper id: {{ input.paper_id }}
+Source pages (1-based): {{ input.source_pages }}
 
-请根据下面的上下文，判断论文的主要研究机构，并输出结构化结果：
+Read the context and extract:
+- paper_title: string
+- author_names: list of author names
+- institution_candidates: list of institution names found in the header
+- primary_institution_raw: the single best primary institution string from the paper header, or "" if unclear
+- primary_institution_reason: short reason for the choice
+- corresponding_author: corresponding author if supported by explicit evidence, else ""
+- confidence: one of "high", "medium", "low"
+- evidence_pages: list of 1-based page numbers drawn only from {{ input.source_pages }}
+- evidence_quotes: short verbatim snippets supporting the decision
+- notes: short note for ambiguity, else ""
 
+Rules:
+- Use empty strings or empty lists when evidence is missing.
+- Do not invent notable labs or notable experts.
+- If authors map to multiple institutions and the primary institution is unclear, set confidence to "low".
+- Output JSON only.
+
+Context:
 {{ input.context }}

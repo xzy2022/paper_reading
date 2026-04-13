@@ -1,0 +1,11 @@
+task_name: institution
+output: xlsx
+parser_backend: pymupdf
+page_strategy:
+  initial_pages:
+    - 0
+  fallback_pages:
+    - 1
+  fail_if_missing_fields:
+    - primary_institution
+prompt_version: v1

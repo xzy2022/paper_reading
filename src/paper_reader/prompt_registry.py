@@ -99,10 +99,23 @@ class PromptRegistry:
 
 
 def render_prompt(bundle: PromptBundle, sample: Any) -> RenderedPrompt:
+    return render_prompt_from_input(
+        bundle,
+        sample_id=sample.sample_id,
+        input_payload=sample.input,
+    )
+
+
+def render_prompt_from_input(
+    bundle: PromptBundle,
+    *,
+    sample_id: str,
+    input_payload: dict[str, Any],
+) -> RenderedPrompt:
     env = Environment(undefined=StrictUndefined, autoescape=False)
     context = {
-        "sample_id": sample.sample_id,
-        "input": sample.input,
+        "sample_id": sample_id,
+        "input": input_payload,
     }
     system_prompt = env.from_string(
         bundle.system_template_path.read_text(encoding="utf-8")
@@ -114,7 +127,7 @@ def render_prompt(bundle: PromptBundle, sample: Any) -> RenderedPrompt:
     return RenderedPrompt(
         task=bundle.task,
         version=bundle.version,
-        sample_id=sample.sample_id,
+        sample_id=sample_id,
         system_prompt=system_prompt,
         user_prompt=user_prompt,
     )

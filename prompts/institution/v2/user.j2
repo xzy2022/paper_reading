@@ -1,8 +1,27 @@
-任务：识别论文的主要研究机构
-样本：{{ sample_id }}
-论文：{{ input.paper_id }}
-证据页：{{ input.source_pages }}
+Task: identify the main research institution from the paper header.
+Sample id: {{ sample_id }}
+Paper id: {{ input.paper_id }}
+Allowed source pages (1-based): {{ input.source_pages }}
 
-上下文如下，请输出结构化结果：
+Return JSON only with the following schema:
+{
+  "paper_title": "",
+  "author_names": [],
+  "institution_candidates": [],
+  "primary_institution_raw": "",
+  "primary_institution_reason": "",
+  "corresponding_author": "",
+  "confidence": "high|medium|low",
+  "evidence_pages": [],
+  "evidence_quotes": [],
+  "notes": ""
+}
 
+Decision guidance:
+- Prefer explicit author-affiliation mappings, email domains, or corresponding-author markers.
+- If there are several institutions, choose one only when the evidence is stronger than the alternatives.
+- If the institution is ambiguous, leave primary_institution_raw empty and set confidence to "low".
+- evidence_pages must use only {{ input.source_pages }}.
+
+Context:
 {{ input.context }}

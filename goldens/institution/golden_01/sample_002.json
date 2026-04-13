@@ -3,26 +3,44 @@
   "input": {
     "paper_id": "paper_002",
     "context": "Title: Learning to Map with Sparse Supervision\nAuthors: Chen Wei, Dana Xu\nAffiliations: Shanghai AI Lab; Fudan University\nCorresponding author: Dana Xu (Fudan University).",
-    "source_pages": [0, 1]
+    "source_pages": [1, 2]
   },
   "expected": {
     "paper_title": "Learning to Map with Sparse Supervision",
-    "primary_institution": "Fudan University",
+    "author_names": ["Chen Wei", "Dana Xu"],
+    "institution_candidates": ["Shanghai AI Lab", "Fudan University"],
+    "primary_institution_raw": "Fudan University",
+    "primary_institution_reason": "The corresponding author is explicitly tied to Fudan University.",
     "corresponding_author": "Dana Xu",
-    "confidence": "medium"
+    "confidence": "medium",
+    "evidence_pages": [1],
+    "evidence_quotes": ["Corresponding author: Dana Xu (Fudan University)."],
+    "notes": ""
   },
   "fixture_outputs": {
     "v1": {
       "paper_title": "Learning to Map with Sparse Supervision",
-      "primary_institution": "Shanghai AI Lab",
+      "author_names": ["Chen Wei", "Dana Xu"],
+      "institution_candidates": ["Shanghai AI Lab", "Fudan University"],
+      "primary_institution_raw": "Shanghai AI Lab",
+      "primary_institution_reason": "The affiliation list mentions Shanghai AI Lab first.",
       "corresponding_author": "Dana Xu",
-      "confidence": "medium"
+      "confidence": "medium",
+      "evidence_pages": [1],
+      "evidence_quotes": ["Affiliations: Shanghai AI Lab; Fudan University"],
+      "notes": "Primary institution may still depend on author-affiliation mapping."
     },
     "v2": {
       "paper_title": "Learning to Map with Sparse Supervision",
-      "primary_institution": "Fudan University",
+      "author_names": ["Chen Wei", "Dana Xu"],
+      "institution_candidates": ["Shanghai AI Lab", "Fudan University"],
+      "primary_institution_raw": "Fudan University",
+      "primary_institution_reason": "The corresponding author is explicitly tied to Fudan University.",
       "corresponding_author": "Dana Xu",
-      "confidence": "medium"
+      "confidence": "medium",
+      "evidence_pages": [1],
+      "evidence_quotes": ["Corresponding author: Dana Xu (Fudan University)."],
+      "notes": ""
     }
   }
 }

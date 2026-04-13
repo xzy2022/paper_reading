@@ -1,4 +1,2 @@
-# v1
-
-- 初始版本
-- 目标是先验证 prompt registry、渲染链路和黄金样本评测流程
+Version `v1` is the baseline institution extraction prompt.
+It emphasizes strict JSON output and conservative behavior when the primary institution is unclear.

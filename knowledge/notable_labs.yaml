@@ -1,0 +1,20 @@
+labs:
+  - name: Australian Centre for Robotic Vision
+    aliases:
+      - Australian Centre for Robotic Vision
+      - ACRV
+    institutions:
+      - Australian National University
+      - University of Adelaide
+      - Queensland University of Technology
+  - name: Oxford Robotics Institute
+    aliases:
+      - Oxford Robotics Institute
+      - ORI
+    institutions:
+      - University of Oxford
+  - name: Google Research
+    aliases:
+      - Google Research
+    institutions:
+      - Google Research

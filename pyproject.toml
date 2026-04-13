@@ -11,6 +11,7 @@ requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "paper_reader contributors" }]
 dependencies = [
+    "pymupdf>=1.24,<2.0",
     "python-dotenv>=1.0,<2.0",
     "typer>=0.12,<1.0",
 ]
